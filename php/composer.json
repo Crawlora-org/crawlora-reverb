@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/reverb",
+  "description": "PHP client for Crawlora's hosted Reverb API. Access musical instrument listings, categories, shops, and price guides.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "reverb",
+    "reverb-api",
+    "reverb-scraper",
+    "reverb-data",
+    "reverb-musical-instrument-listings",
+    "reverb-categories",
+    "reverb-shops",
+    "reverb-price-guides"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Reverb\\": "src/Crawlora/Reverb/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Reverb\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=reverb-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-reverb",
+    "docs": "https://github.com/Crawlora-org/crawlora-reverb/blob/main/php/README.md"
+  }
+}

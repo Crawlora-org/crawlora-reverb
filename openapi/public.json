@@ -1,0 +1,1475 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "reverb.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/reverb.CategoryItem"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the top-level upstream keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "product_types": {
+          "items": {
+            "$ref": "#/definitions/reverb.ProductType"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.CategoryItem": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream key of this leaf category that is not\nmodelled here.",
+          "type": "object"
+        },
+        "full_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.Listing": {
+      "properties": {
+        "auction": {
+          "type": "boolean"
+        },
+        "category_uuids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "condition_slug": {
+          "type": "string"
+        },
+        "cover_photo_url": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this hit that the summary does not\nmodel (all photos, price display, shop block, stats, ...).",
+          "type": "object"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "has_inventory": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "inventory": {
+          "type": "integer"
+        },
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "offers_enabled": {
+          "type": "boolean"
+        },
+        "photo_count": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.ListingPhoto": {
+      "properties": {
+        "full_url": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.ListingResponse": {
+      "properties": {
+        "accepted_payment_methods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "auction": {
+          "type": "boolean"
+        },
+        "category_uuids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "condition_slug": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream listing key this response does not model\n(dimensions, shipping rates, seller block, ratings, bump data, ...).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "has_inventory": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "inventory": {
+          "type": "integer"
+        },
+        "local_pickup_only": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string"
+        },
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "offers_enabled": {
+          "type": "boolean"
+        },
+        "payment_policy": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/reverb.ListingPhoto"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "number"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "return_policy": {
+          "type": "string"
+        },
+        "shipping_policy": {
+          "type": "string"
+        },
+        "shop_feedback_count": {
+          "type": "integer"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "shop_preferred_seller": {
+          "type": "boolean"
+        },
+        "shop_rating_percentage": {
+          "type": "number"
+        },
+        "shop_url": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "state_description": {
+          "type": "string"
+        },
+        "state_slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "views": {
+          "type": "integer"
+        },
+        "watches": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.MakesResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the other keys of the upstream autocomplete payload\n(models and other suggestion lists), which this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "makes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.PriceGuideCSP": {
+      "properties": {
+        "average_rating": {
+          "type": "number"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "finishes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "new_listings": {
+          "type": "integer"
+        },
+        "new_low_price": {
+          "type": "number"
+        },
+        "reviews_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "used_listings": {
+          "type": "integer"
+        },
+        "used_low_price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.PriceGuideMonthlyPrice": {
+      "properties": {
+        "average_price": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "month": {
+          "type": "string"
+        },
+        "sample_size": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.PriceGuideResponse": {
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "canonical_product_id": {
+          "type": "string"
+        },
+        "canonical_products": {
+          "items": {
+            "$ref": "#/definitions/reverb.PriceGuideVariant"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "monthly_prices": {
+          "items": {
+            "$ref": "#/definitions/reverb.PriceGuideMonthlyPrice"
+          },
+          "type": "array"
+        },
+        "range": {
+          "type": "string"
+        },
+        "recent_sales": {
+          "items": {
+            "$ref": "#/definitions/reverb.PriceGuideSale"
+          },
+          "type": "array"
+        },
+        "sales_count": {
+          "type": "integer"
+        },
+        "sales_limit": {
+          "type": "integer"
+        },
+        "sales_total": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.PriceGuideSale": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        },
+        "sold_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.PriceGuideSearchResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/definitions/reverb.PriceGuideCSP"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.PriceGuideVariant": {
+      "properties": {
+        "finish": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.ProductType": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream keys of this root category entry that are not\nmodelled here (the subcategories are the categories[] rows).",
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.SearchResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the top-level upstream keys this response does not model\n(facet aggregations, HAL links, ...).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/reverb.Listing"
+          },
+          "type": "array"
+        },
+        "make": {
+          "type": "string"
+        },
+        "max_price": {
+          "type": "number"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.ShopFeedback": {
+      "properties": {
+        "author_name": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this feedback entry that the\nsummary does not model (author profile, order and reply fields, ...).",
+          "type": "object"
+        },
+        "listing_url": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "order_title": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.ShopFeedbackResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the top-level upstream keys this response does not model.",
+          "type": "object"
+        },
+        "feedback": {
+          "items": {
+            "$ref": "#/definitions/reverb.ShopFeedback"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.ShopResponse": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "banner_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream shop key this response does not model\n(shop id, seller stats, social links, ...).",
+          "type": "object"
+        },
+        "feedback_count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/reverb.Listing"
+          },
+          "type": "array"
+        },
+        "listings_count": {
+          "type": "integer"
+        },
+        "listings_extras": {
+          "description": "ListingsExtras carries the listings page keys this response does not\nmodel (facet aggregations, HAL links, ...).",
+          "type": "object"
+        },
+        "listings_limit": {
+          "type": "integer"
+        },
+        "listings_page": {
+          "type": "integer"
+        },
+        "listings_total": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "on_vacation": {
+          "type": "boolean"
+        },
+        "payment_policy": {
+          "type": "string"
+        },
+        "preferred_seller": {
+          "type": "boolean"
+        },
+        "quick_responder": {
+          "type": "boolean"
+        },
+        "quick_shipper": {
+          "type": "boolean"
+        },
+        "rating_percentage": {
+          "type": "number"
+        },
+        "return_policy": {
+          "type": "string"
+        },
+        "shipping_policy": {
+          "type": "string"
+        },
+        "shop_type": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.listingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.ListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.makesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.MakesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.priceGuideResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.PriceGuideResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.priceGuideSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.PriceGuideSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.shopFeedbackResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.ShopFeedbackResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "reverb.shopResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/reverb.ShopResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/reverb/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Reverb's full category/product-type taxonomy -- the value space reverb-search's own category/product_type parameters accept. product_types is a fixed, exhaustive 14-value closed set; categories is the full, exhaustive leaf-category value space as of the request (306 values as of 2026-10-15). A leaf category's slug is NOT always globally unique across product types -- always pass a category's own product_type field alongside its slug to reverb-search, not category alone, when disambiguation matters.",
+        "operationId": "reverb-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Reverb's category/product-type taxonomy",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/listing": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns full listing-detail data for one Reverb listing: description, every photo, shipping/payment/return policies, and the seller's shop reputation -- richer than the flattened summary reverb-search returns per listing. id is the listing's numeric id, from a search result's own listings[].id field.",
+        "operationId": "reverb-listing",
+        "parameters": [
+          {
+            "description": "Listing id, from a search result's own listings[].id field",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 36356670
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.listingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Reverb listing",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/makes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Reverb's full manufacturer/make list -- the value space reverb-search's own make parameter accepts (2,795 values as of 2026-10-15). The upstream models list (12,764 values) is returned in extras.models; Reverb's own /api/listings silently ignores a model filter value, so reverb-search has no Model parameter and the list is not a filter value space.",
+        "operationId": "reverb-makes",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.makesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Reverb's manufacturer/make list",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/price-guide": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one gear model's Reverb Price Guide detail: its specific finish/year variants, monthly average sale-price history, and a page of individual recent sales. slug is the model's slug, from reverb-price-guide-search's own models[].slug field. canonical_product_id optionally scopes to one specific variant from this model's own canonical_products[].id field (from a prior call without it); omitting it aggregates price history and recent sales across every variant, a broader, more heavily-sampled view. condition optionally scopes by Reverb's own Price Guide condition scale (listed below) -- a separate, 6-value enum from reverb-search's own listing condition field. range selects how far back the price history/recent-sales window looks. An unknown slug returns a typed not-found error.",
+        "operationId": "reverb-price-guide",
+        "parameters": [
+          {
+            "description": "Model slug, from reverb-price-guide-search's own models[].slug field",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "fender-american-professional-ii-stratocaster"
+          },
+          {
+            "description": "Specific finish/year variant id, from this model's own canonical_products[].id field",
+            "in": "query",
+            "name": "canonical_product_id",
+            "type": "string",
+            "x-example": "320883"
+          },
+          {
+            "description": "Price Guide condition filter",
+            "enum": [
+              "mint",
+              "excellent",
+              "very-good",
+              "good",
+              "fair",
+              "poor"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "excellent"
+          },
+          {
+            "description": "Date-range window, defaults to years_1",
+            "enum": [
+              "months_6",
+              "years_1",
+              "years_2"
+            ],
+            "in": "query",
+            "name": "range",
+            "type": "string",
+            "x-example": "years_1"
+          },
+          {
+            "description": "Recent sales to return, defaults to 24, maximum 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.priceGuideResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a gear model's Reverb Price Guide detail",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/price-guide-search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Reverb's Price Guide (reverb.com/price-guide) for gear models by free-text brand/model query (e.g. \"fender stratocaster\"). Each result's slug is the value reverb-price-guide's own slug parameter accepts. query is full-text relevance search, not an exact match -- unlike reverb-search's own query, a nonsensical query is not guaranteed to return an empty result; the upstream can fall back to loosely related or generically popular models instead, so a low result count should be treated cautiously rather than read as \"no real matches.\"",
+        "operationId": "reverb-price-guide-search",
+        "parameters": [
+          {
+            "description": "Free-text brand/model search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "fender stratocaster"
+          },
+          {
+            "description": "Results to return, defaults to 24, maximum 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.priceGuideSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Reverb's Price Guide model catalog",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches or browses Reverb's (reverb.com) marketplace for new and used musical instruments and gear. query, category, product_type, make, min_price, and max_price are all optional and combine as an AND -- a free-text query can be combined with category/product_type/make/price filters in the same request, or every field can be omitted to browse the full active catalog. category accepts a leaf slug from reverb-categories' own categories[].slug field; product_type is a fixed, closed 14-value enum (listed below) that should be passed together with category from the SAME reverb-categories entry, since a category slug alone is not always globally unique (e.g. \"cables\" exists under both Accessories and Home Audio). An unrecognized category value is silently ignored by the upstream (returns the unfiltered catalog, not zero results or an error) -- a known upstream quirk. make accepts a manufacturer name from reverb-makes' own makes[] field and is a confirmed, real filter. A query with genuinely zero matches returns a well-formed empty result rather than an error.",
+        "operationId": "reverb-search",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "fender stratocaster"
+          },
+          {
+            "description": "Category facet filter, from reverb-categories' own categories[].slug field -- pass together with product_type from the same entry",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "amp-covers"
+          },
+          {
+            "description": "Product-type filter",
+            "enum": [
+              "accessories",
+              "acoustic-guitars",
+              "amps",
+              "band-and-orchestra",
+              "bass-guitars",
+              "dj-and-lighting-gear",
+              "drums-and-percussion",
+              "effects-and-pedals",
+              "electric-guitars",
+              "folk-instruments",
+              "home-audio",
+              "keyboards-and-synths",
+              "parts",
+              "pro-audio"
+            ],
+            "in": "query",
+            "name": "product_type",
+            "type": "string",
+            "x-example": "accessories"
+          },
+          {
+            "description": "Manufacturer name filter, from reverb-makes' own makes[] field",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "Fender"
+          },
+          {
+            "description": "Minimum price (inclusive), in USD",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 50
+          },
+          {
+            "description": "Maximum price (inclusive), in USD",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 500
+          },
+          {
+            "description": "One-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, defaults to 24, maximum 50 (the upstream's own silent cap)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search or browse Reverb musical-instrument listings",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/shop": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Reverb shop's public profile plus a page of its current active listings (Reverb's own \"shop\" view of a seller). slug is the shop's slug, from a listing's own shop link or reverb.com/shop/{slug}. query is an optional free-text filter scoping the listings sub-page to a keyword within that shop. An unknown slug returns a typed not-found error.",
+        "operationId": "reverb-shop",
+        "parameters": [
+          {
+            "description": "Shop slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "mtsmusic"
+          },
+          {
+            "description": "Free-text filter scoping the shop's own listings sub-page",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "pickup"
+          },
+          {
+            "description": "One-based page number for the shop's listings, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Listings per page, defaults to 24, maximum 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.shopResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Reverb shop's profile and active listings",
+        "tags": [
+          "reverb"
+        ]
+      }
+    },
+    "/reverb/shop-feedback": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Reverb shop's individual buyer feedback entries (rating, message, and the order each review was left for) -- reputation detail reverb-shop does not carry (reverb-shop only exposes the aggregate feedback_count/rating_percentage). slug is the shop's slug, from a listing's own shop link or reverb.com/shop/{slug}. An unknown slug returns a typed not-found error.",
+        "operationId": "reverb-shop-feedback",
+        "parameters": [
+          {
+            "description": "Shop slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "mtsmusic"
+          },
+          {
+            "description": "One-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/reverb.shopFeedbackResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Reverb shop's buyer feedback",
+        "tags": [
+          "reverb"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "reverb"
+    }
+  ]
+}
