@@ -1,0 +1,498 @@
+{
+  "platform": "reverb",
+  "operationCount": 8,
+  "operationIds": [
+    "reverb-categories",
+    "reverb-listing",
+    "reverb-makes",
+    "reverb-price-guide",
+    "reverb-price-guide-search",
+    "reverb-search",
+    "reverb-shop",
+    "reverb-shop-feedback"
+  ],
+  "methods": {
+    "categories": "reverb-categories",
+    "listing": "reverb-listing",
+    "makes": "reverb-makes",
+    "price_guide": "reverb-price-guide",
+    "price_guide_search": "reverb-price-guide-search",
+    "search": "reverb-search",
+    "shop": "reverb-shop",
+    "shop_feedback": "reverb-shop-feedback"
+  },
+  "operations": {
+    "reverb-categories": {
+      "id": "reverb-categories",
+      "method": "GET",
+      "path": "/reverb/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-listing": {
+      "id": "reverb-listing",
+      "method": "GET",
+      "path": "/reverb/listing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Listing id, from a search result's own listings[].id field",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 36356670
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-makes": {
+      "id": "reverb-makes",
+      "method": "GET",
+      "path": "/reverb/makes",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-price-guide": {
+      "id": "reverb-price-guide",
+      "method": "GET",
+      "path": "/reverb/price-guide",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "canonical_product_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "mint",
+            "excellent",
+            "very-good",
+            "good",
+            "fair",
+            "poor"
+          ]
+        },
+        {
+          "name": "range",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "months_6",
+            "years_1",
+            "years_2"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Model slug, from reverb-price-guide-search's own models[].slug field",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "fender-american-professional-ii-stratocaster"
+        },
+        {
+          "description": "Specific finish/year variant id, from this model's own canonical_products[].id field",
+          "in": "query",
+          "name": "canonical_product_id",
+          "type": "string",
+          "x-example": "320883"
+        },
+        {
+          "description": "Price Guide condition filter",
+          "enum": [
+            "mint",
+            "excellent",
+            "very-good",
+            "good",
+            "fair",
+            "poor"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "excellent"
+        },
+        {
+          "description": "Date-range window, defaults to years_1",
+          "enum": [
+            "months_6",
+            "years_1",
+            "years_2"
+          ],
+          "in": "query",
+          "name": "range",
+          "type": "string",
+          "x-example": "years_1"
+        },
+        {
+          "description": "Recent sales to return, defaults to 24, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-price-guide-search": {
+      "id": "reverb-price-guide-search",
+      "method": "GET",
+      "path": "/reverb/price-guide-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text brand/model search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "fender stratocaster"
+        },
+        {
+          "description": "Results to return, defaults to 24, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-search": {
+      "id": "reverb-search",
+      "method": "GET",
+      "path": "/reverb/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "product_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "accessories",
+            "acoustic-guitars",
+            "amps",
+            "band-and-orchestra",
+            "bass-guitars",
+            "dj-and-lighting-gear",
+            "drums-and-percussion",
+            "effects-and-pedals",
+            "electric-guitars",
+            "folk-instruments",
+            "home-audio",
+            "keyboards-and-synths",
+            "parts",
+            "pro-audio"
+          ]
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search query",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "fender stratocaster"
+        },
+        {
+          "description": "Category facet filter, from reverb-categories' own categories[].slug field -- pass together with product_type from the same entry",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "amp-covers"
+        },
+        {
+          "description": "Product-type filter",
+          "enum": [
+            "accessories",
+            "acoustic-guitars",
+            "amps",
+            "band-and-orchestra",
+            "bass-guitars",
+            "dj-and-lighting-gear",
+            "drums-and-percussion",
+            "effects-and-pedals",
+            "electric-guitars",
+            "folk-instruments",
+            "home-audio",
+            "keyboards-and-synths",
+            "parts",
+            "pro-audio"
+          ],
+          "in": "query",
+          "name": "product_type",
+          "type": "string",
+          "x-example": "accessories"
+        },
+        {
+          "description": "Manufacturer name filter, from reverb-makes' own makes[] field",
+          "in": "query",
+          "name": "make",
+          "type": "string",
+          "x-example": "Fender"
+        },
+        {
+          "description": "Minimum price (inclusive), in USD",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 50
+        },
+        {
+          "description": "Maximum price (inclusive), in USD",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 500
+        },
+        {
+          "description": "One-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, defaults to 24, maximum 50 (the upstream's own silent cap)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-shop": {
+      "id": "reverb-shop",
+      "method": "GET",
+      "path": "/reverb/shop",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "mtsmusic"
+        },
+        {
+          "description": "Free-text filter scoping the shop's own listings sub-page",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "pickup"
+        },
+        {
+          "description": "One-based page number for the shop's listings, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Listings per page, defaults to 24, maximum 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "reverb-shop-feedback": {
+      "id": "reverb-shop-feedback",
+      "method": "GET",
+      "path": "/reverb/shop-feedback",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "mtsmusic"
+        },
+        {
+          "description": "One-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
